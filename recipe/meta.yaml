@@ -1,5 +1,5 @@
 {% set name = "wxdata" %}
-{% set version = "3.1.2" %}
+{% set version = "3.2" %}
 
 package:
   name: wxdata
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/w/wxdata/wxdata-{{ version }}.tar.gz
-  sha256: 354db6f3f0cb63a95f6c8f51a375eb7156944cbf001cb6228178316bcb3a1238
+  sha256: d7d40e1fbfe5b1d94f70a825e9aa183dd418356b458ca804c4aac0c03a485e8b
 
 build:
   entry_points:
@@ -28,6 +28,7 @@ build:
     - wxdata-ndfd = wxdata.ndfd_cli:main
     - wxdata-soundings = wxdata.soundings_cli:main
     - wxdata-metars = wxdata.metars_cli:main
+    - wxdata-madis = wxdata.madis_cli:main
     - wxdata-nexrad2 = wxdata.nexrad2_cli:main
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
@@ -79,6 +80,7 @@ test:
     - wxdata-ndfd --help
     - wxdata-soundings --help
     - wxdata-metars --help
+    - wxdata-madis --help
     - wxdata-nexrad2 --help
   requires:
     - pip
