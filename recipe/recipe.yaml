@@ -1,47 +1,51 @@
-{% set name = "wxdata" %}
-{% set version = "3.2" %}
+schema_version: 1
+
+context:
+  version: "3.3"
+  python_min: "3.11"  
 
 package:
   name: wxdata
-  version: "{{ version }}"
+  version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/w/wxdata/wxdata-{{ version }}.tar.gz
-  sha256: d7d40e1fbfe5b1d94f70a825e9aa183dd418356b458ca804c4aac0c03a485e8b
+  url: https://files.pythonhosted.org/packages/source/w/wxdata/wxdata-${{ version }}.tar.gz
+  sha256: e3a3c4433a36f86d08b5a486329cbd08392b4cb43feec17e1f28bf2716b08acc
 
 build:
-  entry_points:
-    - wxdata-rtma = wxdata.rtma_cli:main
-    - wxdata-cfs = wxdata.cfs_cli:main
-    - wxdata-gfs = wxdata.gfs_cli:main
-    - wxdata-gefs = wxdata.gefs_cli:main
-    - wxdata-aigefs = wxdata.aigefs_cli:main
-    - wxdata-aigfs = wxdata.aigfs_cli:main
-    - wxdata-hgefs = wxdata.hgefs_cli:main
-    - wxdata-ecmwf = wxdata.ecmwf_cli:main
-    - wxdata-cansips = wxdata.cansips_cli:main
-    - wxdata-gdps = wxdata.gdps_cli:main
-    - wxdata-rdps = wxdata.rdps_cli:main
-    - wxdata-hrdps = wxdata.hrdps_cli:main
-    - wxdata-geps = wxdata.geps_cli:main
-    - wxdata-woof-nam = wxdata.woof_nam_cli:main
-    - wxdata-ndfd = wxdata.ndfd_cli:main
-    - wxdata-soundings = wxdata.soundings_cli:main
-    - wxdata-metars = wxdata.metars_cli:main
-    - wxdata-madis = wxdata.madis_cli:main
-    - wxdata-nexrad2 = wxdata.nexrad2_cli:main
-  noarch: python
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - wxdata-rtma = wxdata.rtma_cli:main
+      - wxdata-cfs = wxdata.cfs_cli:main
+      - wxdata-gfs = wxdata.gfs_cli:main
+      - wxdata-gefs = wxdata.gefs_cli:main
+      - wxdata-aigefs = wxdata.aigefs_cli:main
+      - wxdata-aigfs = wxdata.aigfs_cli:main
+      - wxdata-hgefs = wxdata.hgefs_cli:main
+      - wxdata-ecmwf = wxdata.ecmwf_cli:main
+      - wxdata-cansips = wxdata.cansips_cli:main
+      - wxdata-gdps = wxdata.gdps_cli:main
+      - wxdata-rdps = wxdata.rdps_cli:main
+      - wxdata-hrdps = wxdata.hrdps_cli:main
+      - wxdata-geps = wxdata.geps_cli:main
+      - wxdata-woof-nam = wxdata.woof_nam_cli:main
+      - wxdata-ndfd = wxdata.ndfd_cli:main
+      - wxdata-soundings = wxdata.soundings_cli:main
+      - wxdata-metars = wxdata.metars_cli:main
+      - wxdata-madis = wxdata.madis_cli:main
+      - wxdata-nexrad2 = wxdata.nexrad2_cli:main
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - setuptools >=64.0.0
     - wheel
     - pip
   run:
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
     - metpy >=1.7.1
     - numpy >=2.2.6
     - pandas >=2.3.3
@@ -58,43 +62,44 @@ requirements:
     - arm_pyart >=2.2.0
     - click >=8.3.1
 
-test:
-  imports:
-    - wxdata
-  commands:
-    - pip check
-    - wxdata-rtma --help
-    - wxdata-cfs --help
-    - wxdata-gfs --help
-    - wxdata-gefs --help
-    - wxdata-aigefs --help
-    - wxdata-aigfs --help
-    - wxdata-hgefs --help
-    - wxdata-ecmwf --help
-    - wxdata-cansips --help
-    - wxdata-gdps --help
-    - wxdata-rdps --help
-    - wxdata-hrdps --help
-    - wxdata-geps --help
-    - wxdata-woof-nam --help
-    - wxdata-ndfd --help
-    - wxdata-soundings --help
-    - wxdata-metars --help
-    - wxdata-madis --help
-    - wxdata-nexrad2 --help
-  requires:
-    - pip
-    - python {{ python_min }}
+tests:
+  - python:
+      imports:
+        - wxdata
+      python_version: ${{ python_min }}.*
+      pip_check: true
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - wxdata-rtma --help
+      - wxdata-cfs --help
+      - wxdata-gfs --help
+      - wxdata-gefs --help
+      - wxdata-aigefs --help
+      - wxdata-aigfs --help
+      - wxdata-hgefs --help
+      - wxdata-ecmwf --help
+      - wxdata-cansips --help
+      - wxdata-gdps --help
+      - wxdata-rdps --help
+      - wxdata-hrdps --help
+      - wxdata-geps --help
+      - wxdata-woof-nam --help
+      - wxdata-ndfd --help
+      - wxdata-soundings --help
+      - wxdata-metars --help
+      - wxdata-madis --help
+      - wxdata-nexrad2 --help
 
 about:
-  home: https://github.com/edrewitz/WxData
+  homepage: https://github.com/edrewitz/WxData
   summary: A Python package of end-to-end weather data clients & raw data clients with VPN/Proxy Server support, data processors that decode variable keys from GRIB format into a plain-language format & various tools for assisting Python automated workflows, querying meteorological datasets and filling gaps in meteorological data.
   license: MIT
   license_file: LICENSE
-  doc_url: https://edrewitz.github.io/WxData/
-  dev_url: https://github.com/edrewitz/WxData
+  documentation: https://edrewitz.github.io/WxData/
+  repository: https://github.com/edrewitz/WxData
   description: |
-
     Project Description
     -------------------
     WxData is a Python package geared to help atmospheric scientists set up automated workflows that download,
