@@ -13,7 +13,6 @@ Development: https://github.com/edrewitz/WxData
 
 Documentation: https://edrewitz.github.io/WxData/
 
-
 Project Description
 -------------------
 WxData is a Python package geared to help atmospheric scientists set up automated workflows that download,
@@ -21,20 +20,20 @@ pre-process and post-process various types of weather data (observational and fo
 
 Data Clients
 ------------
-There are two classes of clients: End-To-End and Raw. End-To-End clients download, pre-process and post process data
+There are two classes of clients: End-To-End and Raw. End-To-End clients download, pre-process and post process data 
 specific to a type of dataset (i.e. gfs0p25() for GFS (0.25x0.25) Data). Raw clients assist users in downloading different
 types of data (i.e. get_gridded_data(), get_csv_data(), get_excel_data(), get_aws_open_data() and get_xmacis_data()).
 These clients have built-in support for users working on VPN/PROXY connections. Users will need to define their own
-PROXY settings and pass those settings into the client so the client knows the path from the HOST to the Data Server.
+PROXY settings and pass those settings into the client so the client knows the path from the HOST to the Data Server. 
 
 Post-Processors
 ---------------
 WxData has post-processing modules for every type of dataset that has an end-to-end client. Users may also import these
-post-processing modules if they wish to use their own downloading procedures.
+post-processing modules if they wish to use their own downloading procedures. 
 
 Data Querying Tools
 -------------------
-WxData has tools to assist users with pixel and line querying for gridded datasets.
+WxData has tools to assist users with pixel and line querying for gridded datasets. 
 
 Data Transformation & Gap Filling Tools
 ---------------------------------------
@@ -47,7 +46,6 @@ WxData has tools to assist users with:
 Automated Python Workflow Tools
 -------------------------------
 WxData has a tool users can use to execute a series of Python scripts in the order the user lists them in.
-
 
 Current build status
 ====================
