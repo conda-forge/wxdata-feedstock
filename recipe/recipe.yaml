@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "3.3.1"
+  version: "3.3.2"
   python_min: "3.11"  
 
 package:
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/w/wxdata/wxdata-${{ version }}.tar.gz
-  sha256: aa8c84d5f63a1a2afb229556d08b3f110379a2bf197d588b2ce3c70e6436d99a
+  sha256: e299e83daba6e55aef731ff8b378f043e1eae7a73c81799d3a8bf402d06abbf0
 
 build:
   number: 0
