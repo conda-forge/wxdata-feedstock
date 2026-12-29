@@ -2,7 +2,6 @@ schema_version: 1
 
 context:
   version: "3.3.3"
-  python_min: "3.11"  
 
 package:
   name: wxdata
@@ -15,7 +14,7 @@ source:
 build:
   number: 1
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   python:
     entry_points:
       - wxdata-rtma = wxdata.rtma_cli:main
@@ -56,19 +55,20 @@ requirements:
     - beautifulsoup4 >=4.14.3
     - requests >=2.32.5
     - cfgrib >=0.9.15.1
+    - jasper >=4.0,<4.3
     - dask-core >=2025.11.0
     - tqdm >=4.67.3
     - openpyxl >=3.1.5
     - arm_pyart >=2.2.0
     - click >=8.3.1
-    - if: linux
-      then: jasper >=4.0,<4.3
 
 tests:
   - python:
       imports:
         - wxdata
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
       pip_check: true
   - requirements:
       run:
