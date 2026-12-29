@@ -13,7 +13,7 @@ source:
   sha256: ec1af678e675292aed11902ed5f5ba7f099d240991e92a72b03750edb131a99a
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv
   python:
@@ -61,6 +61,8 @@ requirements:
     - openpyxl >=3.1.5
     - arm_pyart >=2.2.0
     - click >=8.3.1
+    - if: linux
+      then: jasper >=4.0,<4.3
 
 tests:
   - python:
