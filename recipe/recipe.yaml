@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "3.3.3"
+  version: "3.3.4"
 
 package:
   name: wxdata
@@ -9,10 +9,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/w/wxdata/wxdata-${{ version }}.tar.gz
-  sha256: ec1af678e675292aed11902ed5f5ba7f099d240991e92a72b03750edb131a99a
+  sha256: f5c84ef4d9faf62e01153b296e82846e484163889856d3a1744defb45b0386db
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   python:
